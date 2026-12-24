@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 67015,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "a95bf41bda5dfef59ad8984992f3622c5e71b392a4fa0a35325ee60c5fbe9300",
+      "sha256": "a95bf41bda5dfef59ad8984992f3622c5e71b392a4fa0a35325ee60c5fbe9300"
+    },
+    "source": {
+      "bytes": 5628,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "83abdf91a7d4e218f3eff167c318ddae9a2edec74fc14503691db625ee2bb929",
+      "sha256": "83abdf91a7d4e218f3eff167c318ddae9a2edec74fc14503691db625ee2bb929"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "For the mutual part of Cicerone's Problem 1 (arXiv:2612.20000v1, §6.3, p. 26), we show that Cicerone's construction of all pairs avoiding one point gives every maximum k-fault-tolerant mutual-visibility set in K(k+6,2) for integers k ≥ 1. The maximum is M = binom(k+5,2). If the selected pairs must cover every point, the maximum drops to M−3 for k ≥ 2 and to M−2 for k = 1. We prove the sharp drop by bounding the degrees in the graph of omitted pairs.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 1,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "1fbee3f796a77b77bed2de6f4d21dca8386761c8",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/1fbee3f796a77b77bed2de6f4d21dca8386761c8/D5/S3/Combinatorics/Graph/Kneser/FaultVisibilitySix.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 67015,
+      "sha256": "a95bf41bda5dfef59ad8984992f3622c5e71b392a4fa0a35325ee60c5fbe9300",
+      "url": "/api/v1/collected-papers/cicerone-2026-kneser-plus-six-mutual/files/pdf?version=1"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-24T20:58:31.879258229Z",
+    "record": "cicerone-2026-kneser-plus-six-mutual",
+    "repository_name": "10.5281-zenodo.25613098-sharp-stability-for-cicerone-s-mutual-visibility-problem-on-k-k-6-2",
+    "source": {
+      "bytes": 5628,
+      "sha256": "83abdf91a7d4e218f3eff167c318ddae9a2edec74fc14503691db625ee2bb929",
+      "url": "/api/v1/collected-papers/cicerone-2026-kneser-plus-six-mutual/files/source?version=1"
+    },
+    "title": "Sharp stability for Cicerone's mutual-visibility problem on K(k+6,2)",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-24T20:58:31.879258229Z",
+        "revision": "1",
+        "version": 1,
+        "version_label": null
+      }
+    ],
+    "work": "cicerone-2026-kneser-plus-six-mutual"
+  }
+}

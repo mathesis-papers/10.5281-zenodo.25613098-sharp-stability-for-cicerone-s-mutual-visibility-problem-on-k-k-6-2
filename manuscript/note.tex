@@ -1,0 +1,231 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Sharp stability for Cicerone's mutual-visibility problem on K(k+6,2)},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Fault-tolerant mutual visibility in Kneser graphs; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Sharp stability for Cicerone's mutual-visibility\\
+problem on $K(k+6,2)$}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\
+\small ChronoAI Pte Ltd, Singapore}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For the mutual part of Cicerone's Problem~1
+(\href{https://arxiv.org/pdf/2612.20000v1}{arXiv:2612.20000v1}, \S6.3, p.~26),
+we show that Cicerone's construction of all pairs avoiding one point
+gives every maximum $k$-fault-tolerant mutual-visibility set in $K(k+6,2)$
+for integers $k\ge1$. The maximum is $M=\binom{k+5}{2}$.
+If the selected pairs must cover every point, the maximum drops to $M-3$
+for $k\ge2$ and to $M-2$ for $k=1$.
+We prove the sharp drop by bounding the degrees in the graph of omitted pairs.
+\end{abstract}
+
+\section{The problem and the sharp bound}
+The vertices of $K(n,2)$ are the pairs from $[n]=\{1,\ldots,n\}$, adjacent
+when disjoint. A family $X$ of pairs is \emph{feasible} if it is a
+$k$-fault-tolerant mutual-visibility set. This means that any two distinct
+intersecting members have $k+1$ internally disjoint shortest paths between
+them in $K(n,2)$, all with interiors outside $X$ \cite[Def.~3.1]{fault}.
+Write $f\mu^{(k)}$ for the maximum size. The outer variant $f\mu_o^{(k)}$
+tests nonadjacent pairs of vertices with at least one in $X$
+\cite[Def.~2.2]{cic}.
+
+Cicerone \cite[Problem~1, p.~26]{cic} asks the following.
+\begin{quote}
+\textquotedblleft For $k\ge1$, determine $f\mu^{(k)}(K(n,2))$ and
+$f\mu_o^{(k)}(K(n,2))$ throughout the remaining range
+$7\le n\le 2k+5$ with $k<\binom{n-3}{2}$.\textquotedblright
+\end{quote}
+We treat the mutual part for $n=k+6$. Here $7\le n\le 2k+5$ and
+$\binom{k+3}{2}>k$. We ask also how large a feasible family can be
+if every point belongs to a selected pair.
+
+\begin{theorem}\label{main}
+Let $k\ge1$ be an integer, $n=k+6$ and $M=\binom{n-1}{2}$.
+In the Kneser graph $K(n,2)$ on pairs of $[n]=\{1,\dots,n\}$, adjacent
+when disjoint, the maximum size of a $k$-fault-tolerant mutual-visibility set is
+\[
+ f\mu^{(k)}(K(n,2))=M=\binom n2-k-5.
+\]
+The maximum sets are exactly the families of all pairs avoiding one fixed
+point of $[n]$. Among $k$-fault-tolerant mutual-visibility sets $X$ with $\bigcup X=[n]$, the
+maximum size is $M-2$ if $k=1$ and $M-3$ if $k\ge2$.
+\end{theorem}
+
+Cicerone's Proposition~6.7(i) with $m=n-1$ gives the construction of size $M$.
+Table~3 of \cite{cic} gives $15,21,28$ for $k=1,2,3$ on this diagonal.
+At $n=10,11$ the three-fault values $36,45$ in that table are upper bounds
+at $k=4,5$, respectively, by monotonicity \cite[(2)]{fault}. Both equal $M$.
+For zero faults, Boruzanl{\i} Ekinci and Bujt\'as \cite[Prop.~17]{classic}
+give $\binom n2-4$ for $n\ge8$.
+
+\section{Families covering every point}
+Let $F$ be the graph on $[n]$ whose edges are the omitted pairs, and put
+$s=|E(F)|$. Call a triple of points \emph{active} if it spans at most one
+edge of $F$. By Cicerone's Lemma~6.5, (22) \cite{cic}, feasibility is equivalent to
+\begin{equation}\label{bound}
+ \text{each active triple meets at most }s-(n-5)\text{ edges of }F.
+\end{equation}
+Indeed, two intersecting selected pairs have distance two, and their
+union is an active triple. The available middle vertices are the omitted
+pairs disjoint from that triple. Each active triple arises this way, and
+we need $k+1=n-5$ distinct middle vertices.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If $X$ misses a point, it has at most $M$ members, with equality exactly
+when all pairs avoiding that point are present. In this construction $F$
+is a full star, so each active triple consists of three leaves and avoids
+$n-4$ edges. It remains to bound families covering $[n]$.
+
+\smallskip\noindent\textbf{Reduction.}
+Suppose a feasible family covers $[n]$ and exceeds the stated bound
+for such families. Retain one pair through each point, then enough
+other pairs to reach $M-1$ members for $n=7$ or $M-2$ for $n\ge8$.
+This is possible since $M-2\ge n$. Passing to a subfamily preserves
+feasibility \cite[(5)]{cic}. Write $t=s-(n-5)$ for the bound in
+\eqref{bound}. The two cases are
+\[
+ (s,t)=(7,5)\quad(n=7),\qquad (s,t)=(n+1,6)\quad(n\ge8).
+\]
+Choose a vertex $v$ of maximum degree $d$ in $F$, let $A$ be its
+neighbourhood and put $R=[n]\setminus(A\cup\{v\})$. Coverage gives
+$R\ne\varnothing$. Write $d_u$ for the degree of $u$ in $F$.
+
+If $R=\{x\}$ then $d=n-2\ge t$ and just $s-d\in\{2,3\}$ edges avoid
+$v$. Choose $y\in A$ nonadjacent to $x$, possible since $|A|\ge5$.
+If $x$ is isolated, take $y$ incident to an edge avoiding $v$.
+Then $\{v,x,y\}$ is active and meets at least $d+1$ edges, a contradiction.
+Thus $|R|\ge2$. Any two distinct points of $R$ form an active triple
+with $v$, so together they meet at most $t-d$ edges. In particular $d\le t$.
+Also, for $u\in A$ and $z\in R$ nonadjacent to $u$, the triple
+$\{v,u,z\}$ has just one edge, giving
+\begin{equation}\label{cross}
+ d_u+d_z\le t-d+1 .
+\end{equation}
+
+\noindent\textbf{Case $d\ge t-1$.}
+At most $t-d$ edges meet $R$. Indeed, any one or two such edges can be met by two points of $R$, taking one endpoint per edge and filling out the pair if necessary. If $d=t$, \eqref{cross} gives $d_u=1$ throughout
+$A$, leaving just $d<s$ edges. If $d=t-1$, every $u\in A$ has a
+non-neighbour in $R$, so $d_u\le2$. The edges inside $A$ form a matching,
+whence $s\le d+\lfloor d/2\rfloor+1$. For $d=5$ this gives $s\le8$.
+For $d=4$ equality is necessary. A perfect matching in $A$ leaves
+no edge from $A$ to $R$, so the last edge joins the two points of $R$.
+Now \eqref{cross} forces $d_u\le1$ on $A$, a contradiction.
+
+\smallskip\noindent\textbf{Case $d=t-2$.}
+Here $|R|\ge3$ and any two points in $R$ meet at most two edges.
+If all are isolated, \eqref{cross} bounds the degree sum by
+$d+3d=4d<2s$. If the largest degree in $R$ is one, take a leaf there.
+All but at most one vertex in $A$ have degree at most two by \eqref{cross}.
+The degree sum is at most
+\[
+ d+d+2(d-1)+|R|=n+3d-3<2s.
+\]
+Otherwise some $z\in R$ has degree two. Every edge meeting $R$ must
+then contain $z$. If $a$ of its neighbours lie in $A$, the degrees
+in $R$ sum to $4-a$. The $d-a$ other vertices of $A$ have degree at
+most one by \eqref{cross}. Each of the $a$ neighbours has degree at
+most three by applying \eqref{cross} with any point of $R\setminus\{z\}$.
+Thus $2s\le d+(d-a)+3a+4-a=2d+4+a\le2d+6<2s$.
+
+\smallskip\noindent\textbf{Smaller degrees.}
+For $n=7$ we have $d\le2$ and $s=7$, so all degrees are two.
+Selecting a point and discarding it and its neighbours repeatedly
+gives three independent points. They meet six edges, exceeding five.
+
+For $n\ge8$ we have $d=3$ since $2s=2n+2$. We show that the vertices
+of degree three form a clique. Otherwise choose $v$ of degree three
+with a non-neighbour $x$ of degree three. The pair bound on $R$ is now
+three, so every edge meeting $R$ contains $x$. Hence
+$2n+2\le 3+9+6=18$, summing over $v,A,R$.
+Equality forces $n=8$, all of $A$ to have degree three and all three
+neighbours of $x$ to lie in $R$ and have degree one. Now $x$ and any two vertices of $A$ form an active triple meeting
+at least eight edges, a contradiction.
+
+Let $h$ be the size of this clique. The degree sum gives $2\le h\le4$
+and $\sum_{d_u<2}(2-d_u)=h-2$. Thus at least $n-h-(h-2)$ vertices have degree two.
+Each degree-two vertex must be adjacent to at least $h-1$ clique vertices.
+Otherwise it and two non-neighbours in the clique meet seven edges and span one.
+Counting edges leaving the clique gives
+$(n+2-2h)(h-1)\le h(4-h)$, impossible for $h=2,3,4$ and $n\ge8$.
+
+\smallskip\noindent\textbf{Sharpness.}
+For $n=7$ take $F$ to be a complete graph on five points with two disjoint
+edges deleted, together with two isolates. An active triple uses at most
+two of the five points. Two adjacent points there meet at most $4+3-1=6$
+edges, and two nonadjacent ones meet six. Thus \eqref{bound} holds with
+$s=8$, giving $M-2$ selected pairs.
+
+For $n\ge8$ take the disjoint union of a complete graph on four points and
+a cycle on the other $n-4$, as in the
+\href{https://github.com/the-omega-institute/trureturing/blob/1fbee3f796a77b77bed2de6f4d21dca8386761c8/D5/S3/Combinatorics/Graph/Kneser/FaultVisibilitySix.lean\#L191-L195}{clique and cycle construction}.
+Here $s=n+2$. According as an active triple contains zero, one or two
+clique vertices, it meets at most $6$, $3+4$ or $5+2$ edges.
+This proves \eqref{bound} and gives $M-3$ selected pairs.
+Both graphs have maximum degree below $n-1$, so both families cover $[n]$.
+\end{proof}
+
+\section{A shorter route to the maximum}
+The unrestricted value and equality cases alone also follow from
+Cicerone's Theorem~6.8 \cite{cic}. Suppose $X$ is feasible, $s\le n-1$, and adjoin $k$
+isolates to $F$. At order $2k+6$ that theorem requires at least $k+6$
+omissions, whereas $s\le k+5$. Thus some active triple avoids at most
+$k$ edges. By feasibility it uses a new point.
+Extend its old points to a pair $x,y$ of old points. At most $k$ edges
+avoid this pair, so every old triple containing it must span at least two edges.
+
+If $xy$ were absent, both points would be joined to all $n-2$ others,
+exceeding the edge bound. With $xy$ present, each other point must
+be joined to at least one of $x,y$. This uses all $n-1$ edges, so
+each is a leaf. If both centres have leaves, the centre of larger degree
+has degree at least $\lceil n/2\rceil\ge4$. Together with one leaf from
+each side it forms an active triple meeting at least five edges, violating
+\eqref{bound}. Thus $F$ is a star. At $k+6$ omissions Theorem~6.8 no longer forces a violating triple.
+
+\smallskip\noindent\textbf{Formal scope.}
+The Lean theorem
+\href{https://github.com/the-omega-institute/trureturing/blob/1fbee3f796a77b77bed2de6f4d21dca8386761c8/D5/S3/Combinatorics/Graph/Kneser/FaultVisibilitySix.lean\#L340-L343}{\texttt{mutual\_six\_exact}}
+gives the unrestricted value for $k\ge60$ under the
+\href{https://github.com/the-omega-institute/trureturing/blob/1fbee3f796a77b77bed2de6f4d21dca8386761c8/D5/S3/Combinatorics/Graph/Kneser/FaultVisibility.lean\#L245-L246}{\texttt{MutualShortest}}
+path condition. The lemma
+\href{https://github.com/the-omega-institute/trureturing/blob/1fbee3f796a77b77bed2de6f4d21dca8386761c8/D5/S3/Combinatorics/Graph/Kneser/FaultVisibilitySix.lean\#L278-L296}{\texttt{cliqueCycle\_attains\_omissions}}
+gives $k+8$ omissions satisfying the witness bound even for triples with
+one selected pair, for $k\ge1$. Section~2 proves the full range, the equality cases and the sharp bound for families covering every point.
+
+\small\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{classic}
+G.~Boruzanl{\i} Ekinci and C.~Bujt\'as,
+\emph{Mutual-visibility problems in Kneser and Johnson graphs},
+\href{https://doi.org/10.26493/1855-3974.3344.4c8}{Ars Math. Contemp. 25 (2025), \#P3.07}.
+Numbering from \href{https://arxiv.org/pdf/2403.15645v1}{arXiv:2403.15645v1}.
+\bibitem{cic}
+S.~Cicerone, \emph{Co-degree conditions for fault-tolerant mutual-visibility
+problems in graphs of diameter two},
+\href{https://arxiv.org/pdf/2612.20000v1}{arXiv:2612.20000v1} (2026).
+\bibitem{fault}
+S.~Cicerone, G.~Di Stefano, S.~Klav\v{z}ar and G.~Zhang,
+\emph{Fault-tolerant mutual-visibility: complexity and solutions for grid-like
+networks}, \href{https://arxiv.org/pdf/2512.01978v1}{arXiv:2512.01978v1} (2025),
+published in \href{https://doi.org/10.1002/net.70074}{Networks} (online 2026).
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

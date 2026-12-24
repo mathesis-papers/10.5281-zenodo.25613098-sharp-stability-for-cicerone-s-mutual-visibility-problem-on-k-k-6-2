@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Sharp stability for Cicerone's mutual-visibility problem on K(k+6,2)"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-24"
+version: "1"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/cicerone-2026-kneser-plus-six-mutual?version=1"
+license: "CC-BY-4.0"
